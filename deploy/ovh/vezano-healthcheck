@@ -53,7 +53,9 @@ check_all() {
         systemctl is-active --quiet vezano-web.service ||
             fail "Django/Gunicorn service is down"
     fi
-    if ! curl -fsS --max-time 10 -H "Host: $HEALTH_HOST" \
+    # Caddy terminates TLS and says so in X-Forwarded-Proto; without it Django
+    # (FORCE_HTTPS) answers the plain-HTTP upstream with a redirect.
+    if ! curl -fsS --max-time 10 -H "Host: $HEALTH_HOST" -H "X-Forwarded-Proto: https" \
         "http://$upstream/api/health/" | grep -q '"status":"ok"'
     then
         fail "Web upstream $upstream is not healthy"
