@@ -254,7 +254,8 @@ class ResultTests(RequestTrackingBase):
             ("provisioned", False, False, False),
         ])
         body = str(data)
-        for secret in ("spammy", "912", "amina@northwind.test", "Amina Owner"):
+        # The whole phone, not its "912" part: timestamps' microseconds can hold those digits.
+        for secret in ("spammy", "912 345 678", "912345678", "amina@northwind.test", "Amina Owner"):
             self.assertNotIn(secret, body)
         self.assertEqual(data["expires_in"], 1800)
 
