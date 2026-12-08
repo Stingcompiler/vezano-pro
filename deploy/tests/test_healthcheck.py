@@ -24,6 +24,10 @@ FAKES = {
     "curl": r"""
         url="${@: -1}"
         printf 'curl %s\n' "$url" >> "$FAKE_CALLS"
+        # The local upstream redirects plain HTTP unless Caddy's header is sent.
+        case "$url" in
+            http://127.0.0.1:*) case " $* " in *" X-Forwarded-Proto: https "*) ;; *) exit 22 ;; esac ;;
+        esac
         n=$(grep -c "^curl $url\$" "$FAKE_CALLS")
         case " ${FAKE_BAD_URLS:-} " in
             *" $url "*) [ "$n" -le "${FAKE_BAD_TIMES:-99}" ] && exit 7 ;;

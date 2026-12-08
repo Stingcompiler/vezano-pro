@@ -154,7 +154,8 @@ jobs:
     # it from Django exactly as production does, take sales with the network
     # cut, reload from the service worker, reconnect, and check the server.
     name: E2E (offline POS in Chromium)
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-latest is 26.04, where Playwright ships no Chromium yet.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
 
